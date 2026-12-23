@@ -1,0 +1,45 @@
+{
+  "workouts": [
+    {
+      "id": "1",
+      "exerciseType": "Жим лежачи",
+      "sets": 4,
+      "reps": 10,
+      "weight": 70,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2",
+      "exerciseType": "Присідання зі штангою",
+      "sets": 4,
+      "reps": 8,
+      "weight": 90,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "3",
+      "exerciseType": "Підтягування",
+      "sets": 3,
+      "reps": 12,
+      "weight": 0,
+      "date": "2026-12-03"
+    },
+    {
+      "exerciseType": "Стрибки",
+      "sets": 3,
+      "reps": 12,
+      "weight": 0,
+      "date": "2026-12-04",
+      "id": "iNG4rLibW5Y"
+    },
+    {
+      "exerciseType": "Відтискання",
+      "sets": 7,
+      "reps": 35,
+      "weight": 0,
+      "date": "2026-12-17",
+      "id": "CobiGVFgKhI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
