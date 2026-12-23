@@ -1,12 +1,11 @@
+import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { deleteWorkout } from '../features/workoutsSlice';
+import WorkoutForm from './WorkoutForm';
 
-function WorkoutDetails() {
+function WorkoutDetails({ workouts, onUpdate, onDelete }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const workouts = useSelector((state) => state.workouts.items);
+  const [isEditing, setIsEditing] = useState(false);
 
   const workout = workouts.find((w) => w.id === id);
 
@@ -19,10 +18,22 @@ function WorkoutDetails() {
     );
   }
 
-  const handleDelete = async () => {
-    await dispatch(deleteWorkout(workout.id));
+  const handleDelete = () => {
+    onDelete(workout.id);
     navigate('/');
   };
+
+  if (isEditing) {
+    return (
+      <WorkoutForm
+        initialData={workout}
+        onSave={(updated) => {
+          onUpdate(updated);
+          setIsEditing(false);
+        }}
+      />
+    );
+  }
 
   return (
     <section className="card">
@@ -33,6 +44,9 @@ function WorkoutDetails() {
       <p><strong>Робоча вага:</strong> {workout.weight} кг</p>
       <p><strong>Загальний тоннаж:</strong> {workout.sets * workout.reps * workout.weight} кг</p>
       <div className="actions" style={{ marginTop: '1.5rem' }}>
+        <button type="button" className="btn" onClick={() => setIsEditing(true)}>
+          Редагувати
+        </button>
         <button type="button" className="btn btn-danger" onClick={handleDelete}>
           Видалити
         </button>

@@ -1,41 +1,37 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { addWorkout } from '../features/workoutsSlice';
 
-function WorkoutForm() {
-  const dispatch = useDispatch();
+function WorkoutForm({ initialData = null, onSave }) {
   const navigate = useNavigate();
-  const [exerciseType, setExerciseType] = useState('');
-  const [sets, setSets] = useState('');
-  const [reps, setReps] = useState('');
-  const [weight, setWeight] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [exerciseType, setExerciseType] = useState(initialData?.exerciseType || '');
+  const [sets, setSets] = useState(initialData?.sets || '');
+  const [reps, setReps] = useState(initialData?.reps || '');
+  const [weight, setWeight] = useState(initialData?.weight ?? '');
+  const [date, setDate] = useState(
+    initialData?.date || new Date().toISOString().split('T')[0]
+  );
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!exerciseType.trim() || sets <= 0 || reps <= 0 || weight < 0 || !date) {
       setError('Перевірте коректність введених даних (підходи та повторення > 0, вага >= 0).');
       return;
     }
-
-    await dispatch(
-      addWorkout({
-        exerciseType: exerciseType.trim(),
-        sets: Number(sets),
-        reps: Number(reps),
-        weight: Number(weight),
-        date,
-      })
-    );
-
+    onSave({
+      ...(initialData ? { id: initialData.id } : {}),
+      exerciseType: exerciseType.trim(),
+      sets: Number(sets),
+      reps: Number(reps),
+      weight: Number(weight),
+      date
+    });
     navigate('/');
   };
 
   return (
     <section className="card">
-      <h2>Нове тренування</h2>
+      <h2>{initialData ? 'Редагувати тренування' : 'Нове тренування'}</h2>
       {error && <p className="error-text">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="form-group">
